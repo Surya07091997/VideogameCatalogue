@@ -1,0 +1,117 @@
+<div class="edit-container">
+      <header class="header">
+        <h1>{{ isNewGame ? 'Add New Game' : 'Edit Game' }}</h1>
+        <button class="btn-secondary" (click)="goBack()">
+          ← Back to Catalogue
+        </button>
+      </header>
+
+      <div class="form-container">
+        <form (ngSubmit)="onSubmit()" #gameForm="ngForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="title">Game Title *</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                [(ngModel)]="game.title"
+                required
+                #title="ngModel"
+                class="form-input"
+                placeholder="Enter game title"
+              />
+              <div *ngIf="title.invalid && title.touched" class="error-message">
+                Game title is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="genre">Genre *</label>
+              <input
+                type="text"
+                id="genre"
+                name="genre"
+                [(ngModel)]="game.genre"
+                required
+                #genre="ngModel"
+                class="form-input"
+                placeholder="e.g., Action, RPG, Adventure"
+              />
+              <div *ngIf="genre.invalid && genre.touched" class="error-message">
+                Genre is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="platform">Platform *</label>
+              <input
+                type="text"
+                id="platform"
+                name="platform"
+                [(ngModel)]="game.platform"
+                required
+                #platform="ngModel"
+                class="form-input"
+                placeholder="e.g., PC, PlayStation, Xbox"
+              />
+              <div *ngIf="platform.invalid && platform.touched" class="error-message">
+                Platform is required
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="releaseDate">Release Date *</label>
+              <input
+                type="date"
+                id="releaseDate"
+                name="releaseDate"
+                [(ngModel)]="game.releaseDate"
+                required
+                #releaseDate="ngModel"
+                class="form-input"
+              />
+              <div *ngIf="releaseDate.invalid && releaseDate.touched" class="error-message">
+                Valid release date is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rating">Rating *</label>
+              <input
+                type="number"
+                id="rating"
+                name="rating"
+                [(ngModel)]="game.rating"
+                required
+                min="0"
+                max="10"
+                step="0.1"
+                #rating="ngModel"
+                class="form-input"
+                placeholder="0.0 - 10.0"
+              />
+              <div *ngIf="rating.invalid && rating.touched" class="error-message">
+                Rating must be between 0 and 10
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              (click)="goBack()"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="btn-primary"
+              [disabled]="!gameForm.valid"
+            >
+              {{ isNewGame ? 'Add Game' : 'Update Game' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>

@@ -1,0 +1,43 @@
+<div class="browse-container">
+      <header class="header">
+        <h1>Video Game Catalogue</h1>
+        <button class="btn-primary" (click)="addNewGame()">
+          <span class="btn-icon">+</span>
+          Add New Game
+        </button>
+      </header>
+
+      <div class="table-container">
+        <table class="games-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Genre</th>
+              <th>Platform</th>
+              <th>Year</th>
+              <th>Rating</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let game of games" class="table-row">
+              <td class="title-cell">{{ game.title }}</td>
+              <td>{{ game.genre }}</td>
+              <td>{{ game.platform }}</td>
+              <td>{{ game.releaseDate }}</td>
+              <td class="rating-cell">
+                <span class="rating">{{ game.rating }}/10</span>
+              </td>
+              <td class="actions-cell">
+                <button class="btn-secondary" (click)="editGame(game.id)">
+                  Edit
+                </button>
+                <button class="btn-danger" (click)="deleteGame(game.id)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
